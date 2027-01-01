@@ -1,0 +1,664 @@
+/* Base styles for the analytics dashboard. Extracted from the component. */
+
+.glass-drag-dashboard{--bg-color:#0b1622;--bg-img:none;--scrim:none;--text:#f1f5f3;--muted:rgba(241,245,243,.66);--faint:rgba(241,245,243,.44);--glass:rgba(16,30,28,.38);--glass-strong:rgba(16,30,28,.74);--edge:rgba(255,255,255,.10);--edge-hi:rgba(255,255,255,.32);--rim:rgba(255,255,255,.55);--grid:rgba(255,255,255,.08);--floor:rgba(255,255,255,.06);--ring:#18302c;--coral:#ff8d6e;--mint:#6fe3c6;--prev:rgba(241,245,243,.46);--bar-front-top:rgba(255,141,110,.92);--bar-front-bottom:rgba(255,141,110,.26);--bar-side-top:rgba(196,84,58,.85);--bar-side-bottom:rgba(196,84,58,.18);--bar-cap:rgba(255,196,178,.96);--bad-ink:#ffb39e;--good-ink:#8cf0d6;--chip:rgba(255,255,255,.08);--shadow:0 40px 90px -40px rgba(0,0,0,.75),0 12px 32px -16px rgba(0,0,0,.45);--cat-1:#338ced;--cat-2:#e76624;--cat-3:#00a888;--cat-4:#d28e05;--cat-5:#e24d8b;--cat-6:#0aac23;--area-a:.32;color-scheme:dark}
+.glass-drag-dashboard[data-theme="light"]{--bg-color:#cfe5f8;--text:#0e1f2a;--muted:rgba(14,31,42,.64);--faint:rgba(14,31,42,.46);--glass:rgba(255,255,255,.42);--glass-strong:rgba(255,255,255,.86);--edge:rgba(255,255,255,.60);--edge-hi:rgba(255,255,255,.95);--rim:rgba(255,255,255,.95);--grid:rgba(14,31,42,.08);--floor:rgba(14,31,42,.05);--ring:#f2f8fd;--coral:#e2603f;--mint:#0f9e82;--prev:rgba(14,31,42,.42);--bar-front-top:rgba(234,104,72,.90);--bar-front-bottom:rgba(234,104,72,.24);--bar-side-top:rgba(176,64,38,.80);--bar-side-bottom:rgba(176,64,38,.16);--bar-cap:rgba(255,186,166,.98);--bad-ink:#b8401f;--good-ink:#0b7d66;--chip:rgba(255,255,255,.58);--shadow:0 40px 90px -40px rgba(30,70,110,.40),0 12px 32px -16px rgba(30,70,110,.22);--cat-1:#257de0;--cat-2:#f47230;--cat-3:#00b894;--cat-4:#f2a600;--cat-5:#ee7fac;--cat-6:#008a17;--area-a:.2;color-scheme:light}
+.glass-drag-dashboard *{box-sizing:border-box}
+.glass-drag-dashboard{margin:0}
+.glass-drag-dashboard{min-height:100vh;font-family:"Manrope Variable",system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--text);background:var(--bg-color);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.glass-drag-dashboard .page{max-width:1080px;margin:0 auto;padding:32px 20px 56px;perspective:1400px}
+.glass-drag-dashboard .toolbar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.glass-drag-dashboard .toolbar h1{margin:0;font-size:20px;font-weight:700;letter-spacing:-.01em}
+.glass-drag-dashboard .toolbar p{margin:2px 0 0;font-size:13px;color:var(--muted)}
+.glass-drag-dashboard .controls{display:flex;gap:10px;align-items:center}
+.glass-drag-dashboard .glass{background:var(--glass);border:1px solid var(--edge);-webkit-backdrop-filter:blur(24px) saturate(170%);backdrop-filter:blur(24px) saturate(170%);box-shadow:var(--shadow),inset 0 1px 1px var(--edge-hi),inset 0 -1px 1px rgba(255,255,255,.08),inset 0 0 24px rgba(255,255,255,.04);position:relative}
+.glass-drag-dashboard.liquid .glass{backdrop-filter:var(--glass-dashboard-filter) blur(14px) saturate(175%)}
+.glass-drag-dashboard .glass::after{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;pointer-events:none;background:linear-gradient(135deg,var(--rim),rgba(255,255,255,.08) 32%,rgba(255,255,255,0) 58%,rgba(255,255,255,.34));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.glass-drag-dashboard .seg{display:inline-flex;padding:4px;border-radius:999px;box-shadow:inset 0 1px 1px var(--edge-hi)}
+.glass-drag-dashboard .seg button{position:relative;z-index:1;border:0;background:none;color:var(--muted);font:600 13px/1 "Manrope Variable",sans-serif;padding:9px 16px;border-radius:999px;cursor:pointer;transition:color .25s ease}
+.glass-drag-dashboard .seg button[aria-pressed="true"]{color:var(--text)}
+.glass-drag-dashboard .seg button:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+.glass-drag-dashboard .seg .pill{position:absolute;top:4px;bottom:4px;left:0;width:0;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.26),rgba(255,255,255,.08));border:1px solid var(--edge-hi);box-shadow:0 6px 18px -8px rgba(0,0,0,.5),inset 0 1px 1px rgba(255,255,255,.5),inset 0 -2px 6px rgba(255,255,255,.08)}
+.glass-drag-dashboard[data-theme="light"] .seg .pill{background:linear-gradient(180deg,#fff,rgba(255,255,255,.7))}
+.glass-drag-dashboard .icon-btn{width:40px;height:40px;border-radius:999px;display:grid;place-items:center;cursor:pointer;color:var(--text);padding:0}
+.glass-drag-dashboard .icon-btn:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+.glass-drag-dashboard .card{border-radius:28px;padding:24px;isolation:isolate;transform-style:preserve-3d}
+.glass-drag-dashboard .card::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),rgba(255,255,255,.14),transparent 60%);opacity:0;transition:opacity .4s ease}
+.glass-drag-dashboard .card:hover::before{opacity:1}
+.glass-drag-dashboard .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:16px}
+.glass-drag-dashboard .stack{display:grid;gap:16px}
+.glass-drag-dashboard .tile{padding:18px 20px}
+.glass-drag-dashboard .tile .label{font-size:13px;color:var(--muted);font-weight:500}
+.glass-drag-dashboard .tile .value{font-size:32px;font-weight:700;letter-spacing:-.02em;margin-top:6px}
+.glass-drag-dashboard .delta{display:inline-flex;align-items:center;gap:5px;margin-top:8px;font-size:12px;font-weight:600;padding:4px 9px 4px 7px;border-radius:999px;background:var(--chip)}
+.glass-drag-dashboard .delta svg{width:12px;height:12px}
+.glass-drag-dashboard .delta.bad{color:var(--bad-ink)}
+.glass-drag-dashboard .delta.good{color:var(--good-ink)}
+.glass-drag-dashboard .delta .vs{color:var(--muted);font-weight:500}
+.glass-drag-dashboard .card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+.glass-drag-dashboard .card-head h2{margin:0;font-size:17px;font-weight:700}
+.glass-drag-dashboard .card-head .sub{margin:4px 0 0;font-size:13px;color:var(--muted)}
+.glass-drag-dashboard .legend{display:flex;gap:16px;font-size:12px;color:var(--muted);padding-top:4px;flex-wrap:wrap}
+.glass-drag-dashboard .legend span{display:inline-flex;align-items:center;gap:7px}
+.glass-drag-dashboard .legend i{display:inline-block;width:18px;height:0;border-top:2px solid var(--coral);border-radius:2px}
+.glass-drag-dashboard .legend i.prev{border-top:2px dashed var(--prev)}
+.glass-drag-dashboard .legend i.target{border-top:1px dashed var(--mint)}
+.glass-drag-dashboard .hero{display:flex;align-items:baseline;gap:14px;margin:18px 0 6px;flex-wrap:wrap}
+.glass-drag-dashboard .hero .big{font-size:56px;font-weight:700;letter-spacing:-.035em;line-height:1}
+.glass-drag-dashboard .hero .chips{display:flex;gap:8px;flex-wrap:wrap}
+.glass-drag-dashboard .chip-plain{color:var(--muted)}
+.glass-drag-dashboard .chart-wrap{position:relative;margin-top:8px;outline:none;border-radius:14px}
+.glass-drag-dashboard .chart-wrap:focus-visible{box-shadow:0 0 0 2px var(--mint)}
+.glass-drag-dashboard svg{display:block;overflow:visible}
+.glass-drag-dashboard .chart-wrap>svg{width:100%}
+.glass-drag-dashboard .stack>.card,.glass-drag-dashboard .grid-3>.card,.glass-drag-dashboard .chart-wrap{min-width:0}
+.glass-drag-dashboard .tick{font:500 11px "Manrope Variable",sans-serif;fill:var(--faint);font-variant-numeric:tabular-nums}
+.glass-drag-dashboard .gridline{stroke:var(--grid);stroke-width:1;shape-rendering:crispEdges}
+.glass-drag-dashboard .c-line{fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.glass-drag-dashboard .c-glow{fill:none;stroke-width:8;opacity:.5}
+.glass-drag-dashboard .c-prev{fill:none;stroke:var(--prev);stroke-width:1.5;stroke-dasharray:4 5;stroke-linecap:round}
+.glass-drag-dashboard .c-target{stroke:var(--mint);stroke-width:1;stroke-dasharray:3 4;opacity:.75}
+.glass-drag-dashboard .c-band{fill:var(--mint);opacity:.07}
+.glass-drag-dashboard .c-target-label{font:600 11px "Manrope Variable",sans-serif;fill:var(--good-ink)}
+.glass-drag-dashboard .c-dot{stroke:var(--ring);stroke-width:2}
+.glass-drag-dashboard .c-cross{stroke:var(--text);stroke-opacity:.28;stroke-width:1}
+.glass-drag-dashboard .c-hover{stroke:var(--ring);stroke-width:2}
+.glass-drag-dashboard .c-pen{fill:#fff}
+.glass-drag-dashboard .c-last{stroke:var(--ring);stroke-width:2.5}
+.glass-drag-dashboard .c-pulse{fill:none;stroke-width:2;transform-box:fill-box;transform-origin:center;animation:ixd-pulse 2.4s cubic-bezier(.2,.6,.3,1) infinite}
+@keyframes ixd-pulse{0%{transform:scale(1);opacity:.7}
+80%,100%{transform:scale(3.2);opacity:0}
+}
+.glass-drag-dashboard .end-pill{position:absolute;left:0;top:0;margin:-13px 0 0 12px;font:700 12px "Manrope Variable",sans-serif;padding:5px 9px;border-radius:999px;background:var(--glass-strong);border:1px solid var(--edge);color:var(--text);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 6px 16px -8px rgba(0,0,0,.5),inset 0 1px 1px var(--edge-hi);pointer-events:none;white-space:nowrap;opacity:0}
+.glass-drag-dashboard .tip{position:absolute;top:0;left:0;min-width:168px;pointer-events:none;padding:10px 12px;border-radius:14px;font-size:12px;background:var(--glass-strong);border:1px solid var(--edge);-webkit-backdrop-filter:blur(16px) saturate(160%);backdrop-filter:blur(16px) saturate(160%);box-shadow:0 16px 40px -16px rgba(0,0,0,.6),inset 0 1px 1px var(--edge-hi);opacity:0;z-index:5}
+.glass-drag-dashboard .tip .t-date{color:var(--muted);font-weight:600;margin-bottom:6px}
+.glass-drag-dashboard .tip .t-row{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:3px}
+.glass-drag-dashboard .tip .t-row span:first-child{display:inline-flex;align-items:center;gap:7px;color:var(--muted)}
+.glass-drag-dashboard .tip .t-row b{font-weight:700;font-variant-numeric:tabular-nums}
+.glass-drag-dashboard .tip .k{width:10px;height:0;border-top:2px solid var(--coral)}
+.glass-drag-dashboard .tip .k.prev{border-top-style:dashed;border-top-color:var(--prev)}
+.glass-drag-dashboard .tip .t-foot{margin-top:7px;padding-top:7px;border-top:1px solid var(--grid);color:var(--muted)}
+.glass-drag-dashboard .bars-dim .col{opacity:.35}
+.glass-drag-dashboard .bars-dim .col.on{opacity:1}
+.glass-drag-dashboard .col{transition:opacity .25s ease}
+.glass-drag-dashboard .col-hi{stroke:rgba(255,255,255,.7);stroke-width:1;fill:none}
+.glass-drag-dashboard .bar-label{font:700 11px "Manrope Variable",sans-serif;fill:var(--text)}
+.glass-drag-dashboard .head-tools{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.glass-drag-dashboard .dd{position:relative;z-index:6}
+.glass-drag-dashboard .dd-btn{display:inline-flex;align-items:center;gap:8px;cursor:pointer;color:var(--text);font:600 13px "Manrope Variable",sans-serif;padding:9px 12px 9px 14px;border-radius:12px}
+.glass-drag-dashboard .dd-btn:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+.glass-drag-dashboard .dd-menu{position:absolute;right:0;top:calc(100% + 8px);margin:0;padding:6px;list-style:none;width:246px;border-radius:16px;background:var(--glass-strong);outline:none}
+.glass-drag-dashboard .dd-menu li{display:flex;align-items:center;gap:12px;padding:9px 10px;border-radius:11px;cursor:pointer;transition:background .2s ease}
+.glass-drag-dashboard .dd-menu li svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;color:var(--muted)}
+.glass-drag-dashboard .dd-menu li span{display:grid}
+.glass-drag-dashboard .dd-menu li b{font-size:13px;font-weight:600}
+.glass-drag-dashboard .dd-menu li small{font-size:12px;color:var(--muted)}
+.glass-drag-dashboard .dd-menu li.active{background:var(--chip)}
+.glass-drag-dashboard .dd-menu li[aria-selected="true"] svg{color:var(--coral)}
+.glass-drag-dashboard .legend .sw,.glass-drag-dashboard .tip .sw{display:inline-block;width:10px;height:10px;border-radius:3px}
+.glass-drag-dashboard .sw.bar{background:var(--coral)}
+.glass-drag-dashboard .sw.area{background:color-mix(in srgb,var(--cat-3) 30%,transparent);box-shadow:inset 0 2px 0 var(--cat-3)}
+.glass-drag-dashboard .r-area{fill:var(--cat-3);opacity:.14}
+.glass-drag-dashboard .r-edge{fill:none;stroke:var(--cat-3);stroke-width:2;stroke-linecap:round;opacity:.9}
+.glass-drag-dashboard .sw.line{height:0 !important;width:14px !important;border-radius:2px !important;border-top:2.5px solid var(--cat-1)}
+.glass-drag-dashboard .w-line{fill:none;stroke:var(--cat-1);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.glass-drag-dashboard .w-glow{fill:none;stroke:var(--cat-1);stroke-width:7;opacity:.25;filter:blur(4px)}
+.glass-drag-dashboard .w-dot{fill:var(--cat-1);stroke:var(--ring);stroke-width:2}
+.glass-drag-dashboard .w-end{font:700 11px "Manrope Variable",sans-serif;fill:var(--text)}
+.glass-drag-dashboard .seg{stroke:none;transition:opacity .25s ease}
+.glass-drag-dashboard .bars-dim .seg{opacity:.35}
+.glass-drag-dashboard .bars-dim .seg.on{opacity:1}
+.glass-drag-dashboard .d-big{font:700 30px "Manrope Variable",sans-serif;fill:var(--text);letter-spacing:-.02em}
+.glass-drag-dashboard .d-sub{font:500 12px "Manrope Variable",sans-serif;fill:var(--muted)}
+.glass-drag-dashboard .d-name{font:600 13px "Manrope Variable",sans-serif;fill:var(--text)}
+.glass-drag-dashboard .d-val{font:600 12px "Manrope Variable",sans-serif;fill:var(--muted);font-variant-numeric:tabular-nums}
+.glass-drag-dashboard .d-row{cursor:default}
+.glass-drag-dashboard .d-row>*{transition:opacity .25s ease}
+.glass-drag-dashboard .bars-dim .d-row>*{opacity:.45}
+.glass-drag-dashboard .bars-dim .d-row.on>*{opacity:1}
+.glass-drag-dashboard details.twin{margin-top:14px;font-size:13px;color:var(--muted)}
+.glass-drag-dashboard details.twin summary{cursor:pointer;width:max-content}
+.glass-drag-dashboard details.twin table{margin-top:10px;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.glass-drag-dashboard details.twin th,.glass-drag-dashboard details.twin td{text-align:right;padding:4px 14px 4px 0}
+.glass-drag-dashboard details.twin th:first-child,.glass-drag-dashboard details.twin td:first-child{text-align:left}
+@container glass-insights (max-width:760px){.glass-drag-dashboard .grid-3{grid-template-columns:1fr}
+.glass-drag-dashboard .hero .big{font-size:46px}
+.glass-drag-dashboard .card{padding:18px;border-radius:22px}
+.glass-drag-dashboard .page{padding:20px 16px 48px}
+}
+.glass-drag-dashboard.reduce .c-pulse{animation:none}
+.glass-drag-dashboard .brand{display:inline-flex;align-items:center;gap:10px;font-size:15px;font-weight:800;letter-spacing:-.01em}
+.glass-drag-dashboard .brand .mark{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;color:#fff;background:linear-gradient(140deg,var(--cat-1),var(--cat-3));box-shadow:inset 0 1px 1px rgba(255,255,255,.6),0 8px 18px -8px var(--cat-1)}
+.glass-drag-dashboard .brand .mark svg{width:16px;height:16px}
+.glass-drag-dashboard .tabs{display:inline-flex;padding:4px;border-radius:999px;box-shadow:inset 0 1px 1px var(--edge-hi)}
+.glass-drag-dashboard .tabs a{position:relative;z-index:1;display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;font:600 14px/1 "Manrope Variable",sans-serif;color:var(--muted);text-decoration:none;transition:color .25s ease}
+.glass-drag-dashboard .tabs a svg{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.glass-drag-dashboard .tabs a[aria-current="page"]{color:var(--text)}
+.glass-drag-dashboard .tabs a:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+.glass-drag-dashboard .tabs .pill{position:absolute;top:4px;bottom:4px;left:0;width:0;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.26),rgba(255,255,255,.08));border:1px solid var(--edge-hi);box-shadow:0 6px 18px -8px rgba(0,0,0,.5),inset 0 1px 1px rgba(255,255,255,.5),inset 0 -2px 6px rgba(255,255,255,.08)}
+.glass-drag-dashboard[data-theme="light"] .tabs .pill{background:linear-gradient(180deg,#fff,rgba(255,255,255,.7))}
+.glass-drag-dashboard .page-out{pointer-events:none}
+@container glass-insights (max-width:560px){.glass-drag-dashboard .topnav{justify-content:center}
+.glass-drag-dashboard .tabs{width:100%;justify-content:space-between}
+.glass-drag-dashboard .tabs a{padding:10px 12px;font-size:13px}
+.glass-drag-dashboard .tabs a svg{display:none}
+}
+.glass-drag-dashboard .grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:16px}
+.glass-drag-dashboard .grid-2{display:grid;grid-template-columns:1.25fr 1fr;gap:16px}
+.glass-drag-dashboard .grid-2.even{grid-template-columns:1fr 1fr}
+.glass-drag-dashboard .grid-4>.card,.glass-drag-dashboard .grid-2>.card{min-width:0}
+.glass-drag-dashboard .tile .spark{display:block;width:100%;height:34px;margin-top:10px;overflow:visible}
+.glass-drag-dashboard .spark-line{fill:none;stroke:var(--prev);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.glass-drag-dashboard .spark-now{fill:none;stroke:var(--cat-1);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.glass-drag-dashboard .spark-dot{fill:var(--cat-1);stroke:var(--ring);stroke-width:2}
+@container glass-insights (max-width:980px){.glass-drag-dashboard .grid-4{grid-template-columns:repeat(2,1fr)}
+}
+@container glass-insights (max-width:860px){.glass-drag-dashboard .grid-2,.glass-drag-dashboard .grid-2.even{grid-template-columns:1fr}
+}
+@container glass-insights (max-width:520px){.glass-drag-dashboard .grid-4{grid-template-columns:1fr 1fr;gap:12px}
+.glass-drag-dashboard .grid-4 .tile .value{font-size:24px}
+}
+@container glass-insights (max-width:440px){.glass-drag-dashboard .grid-4{grid-template-columns:1fr}
+.glass-drag-dashboard .grid-4 .tile .value{font-size:28px}
+}
+.glass-drag-dashboard .row-a{display:grid;grid-template-columns:2fr 3fr;gap:16px;margin-bottom:16px}
+.glass-drag-dashboard .row-a>.card,.glass-drag-dashboard .row-c>.card{min-width:0}
+.glass-drag-dashboard .row-c{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@container glass-insights (max-width:860px){.glass-drag-dashboard .row-a,.glass-drag-dashboard .row-c{grid-template-columns:1fr}
+}
+.glass-drag-dashboard .ring-box{position:relative;width:176px;margin:16px auto 8px}
+.glass-drag-dashboard .ring-box svg{width:100%;display:block;overflow:visible}
+.glass-drag-dashboard .ring-box .center{position:absolute;inset:0 0 6px;display:grid;place-content:center;text-align:center}
+.glass-drag-dashboard .ring-box strong{font-size:32px;font-weight:700;letter-spacing:-.02em;line-height:1.1}
+.glass-drag-dashboard .ring-box small{font-size:12px;color:var(--muted)}
+.glass-drag-dashboard .v-note{text-align:center;font-size:13px;display:grid;gap:5px}
+.glass-drag-dashboard .v-note .up{color:var(--good-ink);font-weight:700;display:inline-flex;gap:5px;align-items:center;justify-content:center}
+.glass-drag-dashboard .v-note .up.down{color:var(--bad-ink)}
+.glass-drag-dashboard .v-note .up svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.glass-drag-dashboard .v-note .up span{color:var(--muted);font-weight:500}
+.glass-drag-dashboard .v-note small{color:var(--muted);font-size:12px}
+.glass-drag-dashboard .devices{display:inline-flex;padding:4px;border-radius:14px;gap:2px}
+.glass-drag-dashboard .devices button{display:grid;gap:2px;padding:6px 14px;border:0;background:none;color:var(--text);cursor:pointer;border-radius:10px;text-align:left;font:500 12px "Manrope Variable",sans-serif;transition:background .2s ease}
+.glass-drag-dashboard .devices button span{display:inline-flex;gap:6px;align-items:center;color:var(--muted)}
+.glass-drag-dashboard .devices button span svg{width:12px;height:12px}
+.glass-drag-dashboard .devices button strong{font-size:18px;font-weight:700;font-variant-numeric:tabular-nums}
+.glass-drag-dashboard .devices button[aria-pressed="true"]{background:var(--chip);box-shadow:inset 0 0 0 1px var(--edge-hi),0 4px 12px -6px rgba(0,0,0,.3)}
+.glass-drag-dashboard .devices button:focus-visible{outline:2px solid var(--mint);outline-offset:1px}
+.glass-drag-dashboard .b-cap{display:flex;justify-content:space-between;gap:12px;font-size:12px;color:var(--muted);margin:16px 0 10px}
+.glass-drag-dashboard .b-cap .key{display:inline-flex;align-items:center;gap:7px}
+.glass-drag-dashboard .b-cap .key i{width:8px;height:8px;border-radius:2px;background:var(--cat-1)}
+.glass-drag-dashboard .b-cap b{color:var(--text);font-variant-numeric:tabular-nums;margin-left:4px}
+.glass-drag-dashboard .b-chart{position:relative;height:158px;display:flex;align-items:flex-end;gap:4px;outline:none;cursor:crosshair;touch-action:pan-y;background:linear-gradient(var(--grid),var(--grid)) 0 0 / 100% 1px no-repeat,linear-gradient(var(--grid),var(--grid)) 0 50% / 100% 1px no-repeat,linear-gradient(var(--grid),var(--grid)) 0 100% / 100% 1px no-repeat}
+.glass-drag-dashboard .b-chart:focus-visible{box-shadow:0 0 0 2px var(--mint);border-radius:8px}
+.glass-drag-dashboard .b-bar{flex:1;min-width:0;height:0;border-radius:6px 6px 2px 2px;transform-origin:50% 100%;background:linear-gradient(90deg,rgba(255,255,255,.35),rgba(255,255,255,0) 55%),linear-gradient(180deg,var(--cat-1),color-mix(in srgb,var(--cat-1) 38%,transparent));box-shadow:inset 0 1px 0 rgba(255,255,255,.6);transition:opacity .2s ease,filter .2s ease}
+.glass-drag-dashboard .b-chart.inspecting .b-bar{opacity:.42}
+.glass-drag-dashboard .b-chart.inspecting .b-bar.on{opacity:1;filter:brightness(1.12) saturate(1.1)}
+.glass-drag-dashboard .b-axis{display:flex;justify-content:space-between;font-size:11px;color:var(--faint);margin-top:8px}
+.glass-drag-dashboard .reading .top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.glass-drag-dashboard .reading h3{margin:0;font-size:13px;font-weight:600}
+.glass-drag-dashboard .reading .ic{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;background:var(--chip);box-shadow:inset 0 0 0 1px var(--edge-hi);color:var(--cat-1);flex:none}
+.glass-drag-dashboard .reading .ic svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.glass-drag-dashboard .reading p{margin:10px 0 0;font-size:12px;color:var(--muted);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.glass-drag-dashboard .chg{display:inline-flex;gap:3px;align-items:center;font-weight:700;font-size:12px;padding:3px 8px;border-radius:999px;background:var(--chip)}
+.glass-drag-dashboard .chg svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.glass-drag-dashboard .chg.good{color:var(--good-ink)}
+.glass-drag-dashboard .chg.bad{color:var(--bad-ink)}
+.glass-drag-dashboard .rd-head,.glass-drag-dashboard .ov-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.glass-drag-dashboard .rd-head h2,.glass-drag-dashboard .ov-head h2{margin:0;font-size:17px;font-weight:700}
+.glass-drag-dashboard .rd-head>span{font-size:12px;color:var(--muted);padding-top:4px}
+.glass-drag-dashboard .seg.full{display:flex;width:100%;margin-top:14px}
+.glass-drag-dashboard .seg.full button{flex:1}
+.glass-drag-dashboard .rd-legend,.glass-drag-dashboard .ov-legend{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:12px}
+.glass-drag-dashboard .rd-legend span,.glass-drag-dashboard .ov-legend span{display:inline-flex;align-items:center;gap:6px}
+.glass-drag-dashboard .rd-legend i{width:8px;height:8px;border-radius:50%}
+.glass-drag-dashboard .rd-svg{width:100%;max-width:440px;display:block;margin:4px auto 0;overflow:visible}
+.glass-drag-dashboard .rd-ring{fill:none;stroke:var(--grid)}
+.glass-drag-dashboard .rd-ring.disc{fill:color-mix(in srgb,var(--cat-1) 5%,transparent)}
+.glass-drag-dashboard .rd-spoke{stroke:var(--grid)}
+.glass-drag-dashboard .rd-axis{cursor:pointer;outline:none}
+.glass-drag-dashboard .rd-axis text{font:600 9px "Manrope Variable",sans-serif;fill:var(--muted);transition:fill .2s ease}
+.glass-drag-dashboard .rd-axis.on text,.glass-drag-dashboard .rd-axis:focus-visible text{fill:var(--text)}
+.glass-drag-dashboard .rd-axis:focus-visible text{text-decoration:underline}
+.glass-drag-dashboard .rd-foot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--grid);padding-top:12px;margin-top:6px;font-size:13px;color:var(--muted)}
+.glass-drag-dashboard .rd-foot b{color:var(--text);margin-left:6px;font-size:15px}
+.glass-drag-dashboard .rd-foot label{display:inline-flex;gap:8px;align-items:center;cursor:pointer}
+.glass-drag-dashboard .rd-foot input{accent-color:var(--cat-1);width:15px;height:15px}
+.glass-drag-dashboard .ov-head p{margin:4px 0 0;font-size:13px;color:var(--muted)}
+.glass-drag-dashboard .ov-select{appearance:none;-webkit-appearance:none;font:600 13px "Manrope Variable",sans-serif;color:var(--text);cursor:pointer;padding:8px 32px 8px 12px;border-radius:12px;border:1px solid var(--edge);background:var(--glass);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23778899' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 11px center;box-shadow:inset 0 1px 1px var(--edge-hi),0 6px 16px -10px rgba(0,0,0,.4)}
+.glass-drag-dashboard .ov-select:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+.glass-drag-dashboard .ov-body{display:grid;grid-template-columns:30px 1fr;gap:8px;margin-top:16px;height:220px}
+.glass-drag-dashboard .ov-ticks{display:flex;flex-direction:column;justify-content:space-between;font-size:11px;color:var(--faint);text-align:right;padding-bottom:24px;font-variant-numeric:tabular-nums}
+.glass-drag-dashboard .ov-ticks span{transform:translateY(-50%)}
+.glass-drag-dashboard .ov-ticks span:last-child{transform:translateY(50%)}
+.glass-drag-dashboard .ov-months{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:2px;height:100%;background:linear-gradient(var(--grid),var(--grid)) 0 0 / 100% 1px no-repeat,linear-gradient(var(--grid),var(--grid)) 0 calc((100% - 24px) / 2) / 100% 1px no-repeat,linear-gradient(var(--grid),var(--grid)) 0 calc(100% - 24px) / 100% 1px no-repeat}
+.glass-drag-dashboard .ov-month{display:flex;flex-direction:column;align-items:center;gap:8px;height:100%;background:none;border:0;padding:0;cursor:pointer;border-radius:10px;color:var(--muted);font:600 11px "Manrope Variable",sans-serif}
+.glass-drag-dashboard .ov-month:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+.glass-drag-dashboard .ov-stack{height:calc(100% - 24px);width:100%;max-width:16px;display:flex;flex-direction:column-reverse;gap:3px;transition:opacity .2s ease}
+.glass-drag-dashboard .ov-stack i{display:block;width:100%;border-radius:999px;flex:none;transform-origin:50% 100%;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 2px 0 3px rgba(255,255,255,.25)}
+.glass-drag-dashboard .ov-months.dim .ov-month:not(.on) .ov-stack{opacity:.4}
+.glass-drag-dashboard .ov-month.on{color:var(--text)}
+.glass-drag-dashboard .d-desktop{background:linear-gradient(90deg,rgba(255,255,255,.3),rgba(255,255,255,0) 60%),var(--cat-1)}
+.glass-drag-dashboard .d-mobile{background:linear-gradient(90deg,rgba(255,255,255,.3),rgba(255,255,255,0) 60%),var(--cat-2)}
+.glass-drag-dashboard .d-tablet{background:linear-gradient(90deg,rgba(255,255,255,.3),rgba(255,255,255,0) 60%),var(--cat-3)}
+.glass-drag-dashboard .ov-legend i{width:8px;height:8px;border-radius:50%;display:inline-block;box-shadow:none}
+.glass-drag-dashboard .ov-break{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:8px;border-top:1px solid var(--grid);padding-top:12px;margin-top:12px;font-size:12px;color:var(--muted)}
+.glass-drag-dashboard .ov-break>div{display:grid;gap:3px}
+.glass-drag-dashboard .ov-break strong{color:var(--text);font-size:13px}
+.glass-drag-dashboard .ov-break b{color:var(--text);font-size:14px;font-variant-numeric:tabular-nums}
+@container glass-insights (max-width:520px){.glass-drag-dashboard .ov-stack{max-width:11px}
+.glass-drag-dashboard .ov-month{font-size:10px}
+.glass-drag-dashboard .rd-axis text{font-size:12px}
+}
+.glass-drag-dashboard{--seq-1:#1f3d63;--seq-2:#275a96;--seq-3:#3479c7;--seq-4:#5a9ce8;--seq-5:#9cc8f7;--land:rgba(255,255,255,.09);--globe-border:rgba(255,255,255,.16);--ocean-1:rgba(70,120,180,.40);--ocean-2:rgba(25,55,95,.50);--ocean-3:rgba(8,22,40,.70);--halo:#12233a}
+.glass-drag-dashboard[data-theme="light"]{--seq-1:#c4ddf7;--seq-2:#92c0f0;--seq-3:#5b9de6;--seq-4:#2f7bd9;--seq-5:#1b55a6;--land:rgba(255,255,255,.78);--globe-border:rgba(40,90,150,.22);--ocean-1:rgba(255,255,255,.80);--ocean-2:rgba(196,224,248,.62);--ocean-3:rgba(120,170,220,.55);--halo:#eef6fd}
+.glass-drag-dashboard .tile .note{margin-top:10px;font-size:12px;color:var(--muted)}
+.glass-drag-dashboard .tile .note b{color:var(--text);font-weight:600}
+.glass-drag-dashboard .geo{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:26px;align-items:center;margin-top:8px}
+.glass-drag-dashboard .globe-wrap{position:relative;width:100%;max-width:440px;margin:0 auto;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.glass-drag-dashboard .globe-wrap.dragging{cursor:grabbing}
+.glass-drag-dashboard .globe-wrap svg{width:100%;height:auto}
+.glass-drag-dashboard .globe-wrap:focus-visible{outline:2px solid var(--mint);outline-offset:4px;border-radius:50%}
+.glass-drag-dashboard .country{stroke:var(--globe-border);stroke-width:.5;fill:var(--land);transition:fill .8s ease}
+.glass-drag-dashboard .country.b1{fill:var(--seq-1)}
+.glass-drag-dashboard .country.b2{fill:var(--seq-2)}
+.glass-drag-dashboard .country.b3{fill:var(--seq-3)}
+.glass-drag-dashboard .country.b4{fill:var(--seq-4)}
+.glass-drag-dashboard .country.b5{fill:var(--seq-5)}
+.glass-drag-dashboard .country.hot{stroke:var(--text);stroke-width:1.4}
+.glass-drag-dashboard .grat{fill:none;stroke:var(--grid);stroke-width:.6}
+.glass-drag-dashboard .geo-legend{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;font-size:12px;color:var(--muted);margin-top:6px}
+.glass-drag-dashboard .geo-legend span{display:inline-flex;align-items:center;gap:6px}
+.glass-drag-dashboard .geo-legend i{width:14px;height:10px;border-radius:3px;display:inline-block;box-shadow:inset 0 0 0 1px var(--globe-border)}
+.glass-drag-dashboard .rank h3{margin:0 0 8px 10px;font-size:12px;font-weight:600;color:var(--muted)}
+.glass-drag-dashboard .rk{display:grid;grid-template-columns:1fr auto;gap:6px 10px;width:100%;text-align:left;background:none;border:0;padding:8px 10px;border-radius:12px;color:var(--text);font:600 13px "Manrope Variable",sans-serif;cursor:pointer;transition:background .2s ease}
+.glass-drag-dashboard .rk:hover,.glass-drag-dashboard .rk.on{background:var(--chip)}
+.glass-drag-dashboard .rk:focus-visible{outline:2px solid var(--mint);outline-offset:1px}
+.glass-drag-dashboard .rk-val{color:var(--muted);font-variant-numeric:tabular-nums}
+.glass-drag-dashboard .rk-bar{grid-column:1 / -1;height:6px;border-radius:99px;background:var(--grid);overflow:hidden}
+.glass-drag-dashboard .rk-bar i{display:block;height:100%;border-radius:99px;background:var(--seq-4);transform-origin:0 50%}
+.glass-drag-dashboard .sk-link{transition:opacity .25s ease}
+.glass-drag-dashboard .sk-dim .sk-link{opacity:.1 !important}
+.glass-drag-dashboard .sk-dim .sk-link.on{opacity:.78 !important}
+.glass-drag-dashboard .sk-node{transition:opacity .25s ease}
+.glass-drag-dashboard .sk-dim .sk-node{opacity:.45}
+.glass-drag-dashboard .sk-dim .sk-node.on{opacity:1}
+.glass-drag-dashboard .sk-label{font:600 12.5px "Manrope Variable",sans-serif;fill:var(--text);paint-order:stroke;stroke:var(--halo);stroke-width:4px;stroke-linejoin:round;pointer-events:none}
+.glass-drag-dashboard .sk-label tspan.v{fill:var(--muted);font-weight:600;font-variant-numeric:tabular-nums}
+.glass-drag-dashboard .sk-col{font:600 11px "Manrope Variable",sans-serif;fill:var(--faint);letter-spacing:.04em;text-transform:uppercase}
+.glass-drag-dashboard .sk-dot{pointer-events:none}
+@container glass-insights (max-width:760px){.glass-drag-dashboard .geo{grid-template-columns:1fr}
+}
+.glass-drag-dashboard .legend i.now{border-top:2.5px solid var(--cat-1)}
+.glass-drag-dashboard .legend .sw.p1,.glass-drag-dashboard .tip .sw.p1{background:var(--cat-1)}
+.glass-drag-dashboard .legend .sw.p2,.glass-drag-dashboard .tip .sw.p2{background:var(--cat-2)}
+.glass-drag-dashboard .legend .sw.p3,.glass-drag-dashboard .tip .sw.p3{background:var(--cat-3)}
+.glass-drag-dashboard .tip .k.now{border-top-color:var(--cat-1)}
+.glass-drag-dashboard .r-line{fill:none;stroke:var(--cat-1);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.glass-drag-dashboard .r-glow{fill:none;stroke:var(--cat-1);stroke-width:8;opacity:.22;filter:blur(5px)}
+.glass-drag-dashboard .r-dot{fill:var(--cat-1);stroke:var(--ring);stroke-width:2.5}
+.glass-drag-dashboard .r-pulse{fill:none;stroke:var(--cat-1);stroke-width:2;transform-box:fill-box;transform-origin:center;animation:ixd-pulse 2.4s cubic-bezier(.2,.6,.3,1) infinite}
+.glass-drag-dashboard.reduce .r-pulse{animation:none}
+.glass-drag-dashboard [data-k="revPill"]{margin:0}
+.glass-drag-dashboard .fn-name{font:600 13px "Manrope Variable",sans-serif;fill:var(--text)}
+.glass-drag-dashboard .fn-rate{font:500 12px "Manrope Variable",sans-serif;fill:var(--muted)}
+.glass-drag-dashboard .fn-val{font:700 12px "Manrope Variable",sans-serif;fill:var(--text);font-variant-numeric:tabular-nums}
+.glass-drag-dashboard .fn-bar{transition:opacity .25s ease}
+.glass-drag-dashboard .fn-dim .fn-bar{opacity:.4}
+.glass-drag-dashboard .fn-dim .fn-bar.on{opacity:1}
+.glass-drag-dashboard .arc-g{transition:opacity .25s ease;cursor:default}
+.glass-drag-dashboard .dim .arc-g,.glass-drag-dashboard .dim .lg-row>*{opacity:.38}
+.glass-drag-dashboard .dim .arc-g.on,.glass-drag-dashboard .dim .lg-row.on>*{opacity:1}
+.glass-drag-dashboard .lg-row>*{transition:opacity .25s ease}
+.glass-drag-dashboard .goal{display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center;margin-top:10px}
+.glass-drag-dashboard .goal svg{width:220px;height:196px}
+.glass-drag-dashboard .g-big{font:700 40px "Manrope Variable",sans-serif;fill:var(--text);letter-spacing:-.03em}
+.glass-drag-dashboard .g-sub{font:500 12px "Manrope Variable",sans-serif;fill:var(--muted)}
+.glass-drag-dashboard .g-end{font:600 11px "Manrope Variable",sans-serif;fill:var(--faint)}
+.glass-drag-dashboard .stat-list{display:grid;gap:16px}
+.glass-drag-dashboard .stat-list .k{font-size:12px;color:var(--muted);font-weight:500}
+.glass-drag-dashboard .stat-list .v{font-size:20px;font-weight:700;letter-spacing:-.01em;margin-top:2px}
+@container glass-insights (max-width:520px){.glass-drag-dashboard .goal{grid-template-columns:1fr;justify-items:center}
+.glass-drag-dashboard .stat-list{width:100%;grid-template-columns:1fr 1fr}
+}
+.glass-drag-dashboard{container-type:inline-size;container-name:glass-insights;width:100%;box-sizing:border-box;position:relative;min-height:100vh;isolation:isolate;color:var(--text);background:var(--bg-color);font-family:"Manrope Variable",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+.glass-drag-dashboard .page{perspective:none}
+.glass-drag-dashboard .ixd-view{perspective:1400px}
+.glass-drag-dashboard .ixd-view>.toolbar:first-child,.glass-drag-dashboard .lk-head{margin-top:0}
+.glass-drag-dashboard .ixd-top{display:flex;align-items:center;gap:14px;margin-bottom:22px}
+.glass-drag-dashboard .ixd-top .brand{margin-right:auto}
+.glass-drag-dashboard .ixd-top>.icon-btn{flex:none}
+.glass-drag-dashboard .ixd-nav{position:relative}
+.glass-drag-dashboard .ixd-nav .tabs{position:relative;display:inline-flex;padding:4px;border-radius:999px;box-shadow:inset 0 1px 1px var(--edge-hi)}
+.glass-drag-dashboard .ixd-nav .tabs button{position:relative;z-index:1;display:inline-flex;align-items:center;gap:8px;border:0;background:none;cursor:pointer;padding:10px 16px;border-radius:999px;font:600 14px/1 "Manrope Variable",ui-sans-serif,system-ui,sans-serif;color:var(--muted);transition:color .25s ease}
+.glass-drag-dashboard .ixd-nav .tabs button svg{width:16px;height:16px;flex:none}
+.glass-drag-dashboard .ixd-nav .tabs button[aria-current="page"]{color:var(--text)}
+.glass-drag-dashboard .ixd-nav .tabs button:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+.glass-drag-dashboard .icon-btn svg{width:18px;height:18px}
+.glass-drag-dashboard .brand .mark svg{width:16px;height:16px;stroke-width:2.4}
+.glass-drag-dashboard .ixd-more{position:absolute;right:0;top:calc(100% + 10px);z-index:30;width:300px;padding:8px;border-radius:20px;background:var(--glass-strong);transform-origin:90% 0%}
+.glass-drag-dashboard .ixd-more-head{display:flex;align-items:center;justify-content:space-between;padding:6px 8px 4px 10px}
+.glass-drag-dashboard .ixd-more-head b{font-size:14px}
+.glass-drag-dashboard .ixd-more-head button{width:28px;height:28px;border-radius:9px;border:0;background:none;color:var(--muted);cursor:pointer;display:grid;place-items:center}
+.glass-drag-dashboard .ixd-more-head button:hover{background:var(--chip);color:var(--text)}
+.glass-drag-dashboard .ixd-more-head svg{width:16px;height:16px}
+.glass-drag-dashboard .ixd-more-label{margin:6px 10px 6px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--faint)}
+.glass-drag-dashboard .ixd-more [role=menuitem]{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;width:100%;text-align:left;padding:10px;border:0;border-radius:14px;background:none;color:var(--text);cursor:pointer;font:inherit;transition:background .2s ease}
+.glass-drag-dashboard .ixd-more [role=menuitem]:hover,.glass-drag-dashboard .ixd-more [role=menuitem]:focus-visible,.glass-drag-dashboard .ixd-more [role=menuitem].on{background:var(--chip);outline:none;box-shadow:inset 0 0 0 1px var(--edge-hi)}
+.glass-drag-dashboard .ixd-more .ic{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;color:var(--cat-1);background:var(--chip);box-shadow:inset 0 0 0 1px var(--edge-hi)}
+.glass-drag-dashboard .ixd-more .ic svg{width:17px;height:17px}
+.glass-drag-dashboard .ixd-more .tx{display:grid;gap:2px;min-width:0}
+.glass-drag-dashboard .ixd-more .tx b{font-size:13px;font-weight:700}
+.glass-drag-dashboard .ixd-more .tx small{font-size:11.5px;color:var(--muted);line-height:1.35}
+.glass-drag-dashboard .ixd-more .lock{color:var(--faint)}
+.glass-drag-dashboard .ixd-more .lock svg{width:15px;height:15px}
+.glass-drag-dashboard .lk-hero{position:relative;overflow:hidden;border-radius:24px;padding:24px 26px 26px;color:#fff;background:radial-gradient(120% 140% at 0% 0%,color-mix(in srgb,var(--cat-1) 85%,#fff 0%),transparent 60%),linear-gradient(135deg,#1d4f9a,#0c2147 70%);box-shadow:0 30px 70px -34px rgba(8,30,70,.8),inset 0 1px 1px rgba(255,255,255,.35)}
+.glass-drag-dashboard .lk-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.18),transparent 38%);pointer-events:none}
+.glass-drag-dashboard .lk-hero-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.glass-drag-dashboard .lk-chip{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:rgba(255,255,255,.14);box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
+.glass-drag-dashboard .lk-chip svg{width:18px;height:18px}
+.glass-drag-dashboard .lk-badge{display:inline-flex;align-items:center;gap:7px;padding:6px 11px;border-radius:999px;font-size:12px;font-weight:600;background:rgba(255,255,255,.12);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)}
+.glass-drag-dashboard .lk-badge svg{width:13px;height:13px}
+.glass-drag-dashboard .lk-badge-lock{display:inline-grid}
+.glass-drag-dashboard .lk-hero h2{margin:18px 0 6px;font-size:clamp(20px,3vw,28px);font-weight:800;letter-spacing:-.02em}
+.glass-drag-dashboard .lk-hero p{margin:0;font-size:14px;color:rgba(255,255,255,.78)}
+.glass-drag-dashboard .lk-list-items{list-style:none;margin:18px 4px 0;padding:0;display:grid;gap:11px}
+.glass-drag-dashboard .lk-list-items li{position:relative;padding-left:22px;font-size:14px;font-weight:500;line-height:1.45}
+.glass-drag-dashboard .lk-list-items li::before{content:"";position:absolute;left:2px;top:.45em;width:9px;height:9px;border-radius:50%;background:var(--cat-1);box-shadow:0 0 0 3px color-mix(in srgb,var(--cat-1) 22%,transparent)}
+.glass-drag-dashboard .lk-cta{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 22px}
+.glass-drag-dashboard .lk-buy,.glass-drag-dashboard .lk-back{display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:14px;font:700 14px "Manrope Variable",ui-sans-serif,system-ui,sans-serif;text-decoration:none;cursor:pointer;border:0}
+.glass-drag-dashboard .lk-buy{color:#fff;background:linear-gradient(180deg,color-mix(in srgb,var(--cat-1) 88%,#fff),var(--cat-1));box-shadow:0 12px 26px -12px var(--cat-1),inset 0 1px 1px rgba(255,255,255,.5)}
+.glass-drag-dashboard .lk-buy:hover{filter:brightness(1.06)}
+.glass-drag-dashboard .lk-back{color:var(--text);background:var(--glass);box-shadow:inset 0 0 0 1px var(--edge),inset 0 1px 1px var(--edge-hi)}
+.glass-drag-dashboard .lk-buy:focus-visible,.glass-drag-dashboard .lk-back:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+.glass-drag-dashboard .lk-buy svg,.glass-drag-dashboard .lk-back svg{width:16px;height:16px}
+.glass-drag-dashboard .lk-preview{position:relative;overflow:hidden;padding:18px}
+.glass-drag-dashboard .lk-preview .lk-sk{filter:blur(3px) saturate(1.1);opacity:.9}
+.glass-drag-dashboard .lk-veil{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--bg-color) 45%,transparent))}
+.glass-drag-dashboard .lk-veil span{width:58px;height:58px;border-radius:18px;display:grid;place-items:center;color:var(--text);background:var(--glass-strong);box-shadow:var(--shadow),inset 0 1px 1px var(--edge-hi)}
+.glass-drag-dashboard .lk-veil svg{width:24px;height:24px}
+.glass-drag-dashboard .lk-sk{display:grid;gap:12px}
+.glass-drag-dashboard .lk-card{border-radius:16px;padding:14px;background:var(--glass);box-shadow:inset 0 0 0 1px var(--edge);display:grid;gap:10px;align-content:start}
+.glass-drag-dashboard .lk-card i,.glass-drag-dashboard .lk-card b,.glass-drag-dashboard .lk-card em{display:block;height:10px;border-radius:6px;background:var(--grid)}
+.glass-drag-dashboard .lk-card i{width:40%}
+.glass-drag-dashboard .lk-card b{width:65%;height:16px;background:color-mix(in srgb,var(--text) 16%,transparent)}
+.glass-drag-dashboard .lk-card b.short{width:35%}
+.glass-drag-dashboard .lk-card em{width:80%}
+.glass-drag-dashboard .lk-card svg{width:100%;height:auto;overflow:visible}
+.glass-drag-dashboard .lk-card svg path{fill:none;stroke:var(--cat-1);stroke-width:2.5;stroke-linecap:round}
+.glass-drag-dashboard .lk-card svg path.fill{fill:color-mix(in srgb,var(--cat-1) 16%,transparent);stroke:none}
+.glass-drag-dashboard .lk-card.hi{background:linear-gradient(135deg,#1d4f9a,#0c2147)}
+.glass-drag-dashboard .lk-card.hi i,.glass-drag-dashboard .lk-card.hi b{background:rgba(255,255,255,.35)}
+.glass-drag-dashboard .lk-card.hi svg path{stroke:#fff}
+.glass-drag-dashboard .lk-row4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.glass-drag-dashboard .lk-split{display:grid;grid-template-columns:1.6fr 1fr;gap:12px}
+.glass-drag-dashboard .lk-line{display:grid;grid-template-columns:auto 1fr 60px 40px;gap:10px;align-items:center}
+.glass-drag-dashboard .lk-line.rep{grid-template-columns:1fr 120px 50px}
+.glass-drag-dashboard .lk-line i,.glass-drag-dashboard .lk-line em,.glass-drag-dashboard .lk-line b{width:100% !important}
+.glass-drag-dashboard .lk-dot{width:22px;height:22px;border-radius:7px;background:color-mix(in srgb,var(--cat-1) 30%,transparent)}
+.glass-drag-dashboard .lk-sk-bento{grid-template-columns:repeat(3,1fr)}
+.glass-drag-dashboard .lk-sk-bento .span2{grid-column:span 2}
+.glass-drag-dashboard .lk-sk-report{grid-template-columns:1.5fr 1fr}
+.glass-drag-dashboard .lk-ring{width:96px;height:96px;margin:6px auto;border-radius:50%;background:conic-gradient(var(--cat-1) 0 62%,var(--cat-3) 62% 84%,var(--grid) 84%);-webkit-mask:radial-gradient(circle,transparent 54%,#000 55%);mask:radial-gradient(circle,transparent 54%,#000 55%)}
+.glass-drag-dashboard .lk-bars{display:flex;align-items:flex-end;gap:6px;height:110px}
+.glass-drag-dashboard .lk-bars span{flex:1;border-radius:6px 6px 2px 2px;background:linear-gradient(180deg,var(--cat-1),color-mix(in srgb,var(--cat-1) 30%,transparent))}
+@container glass-insights (max-width:680px){.glass-drag-dashboard .ixd-top{gap:10px}
+.glass-drag-dashboard .ixd-nav{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:40}
+.glass-drag-dashboard .ixd-nav .tabs{padding:5px;box-shadow:var(--shadow),inset 0 1px 1px var(--edge-hi);background:var(--glass-strong)}
+.glass-drag-dashboard .ixd-nav .tabs button{flex-direction:column;gap:4px;padding:8px 10px;font-size:10.5px;min-width:58px}
+.glass-drag-dashboard .ixd-nav .tabs button svg{width:18px;height:18px}
+.glass-drag-dashboard .ixd-more{top:auto;bottom:calc(100% + 12px);right:50%;transform-origin:50% 100%;translate:50% 0;width:min(330px,calc(100vw - 28px))}
+.glass-drag-dashboard .page{padding-bottom:110px}
+.glass-drag-dashboard .lk-row4{grid-template-columns:1fr 1fr}
+.glass-drag-dashboard .lk-split,.glass-drag-dashboard .lk-sk-report{grid-template-columns:1fr}
+.glass-drag-dashboard .lk-sk-bento{grid-template-columns:1fr 1fr}
+}
+@container glass-insights (max-width:380px){.glass-drag-dashboard .ixd-nav .tabs button{min-width:0;padding:8px 7px}
+}
+
+.glass-drag-dashboard [data-card-handle] {
+  position: absolute;
+  top: 1px;
+  left: 50%;
+  translate: -50% 0;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 21px;
+  padding: 0;
+  color: var(--muted);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+.glass-drag-dashboard [data-card-handle] svg { opacity: .7; pointer-events: none; }
+.glass-drag-dashboard [data-card-handle]:is(:focus-visible,:hover,[aria-pressed="true"]) {
+  background: var(--chip);
+  border-color: var(--edge-hi);
+  color: var(--text);
+}
+.glass-drag-dashboard [data-card-handle]:focus-visible,
+.glass-drag-dashboard .glass-layout-reset:focus-visible { outline: 2px solid var(--cat-1); outline-offset: 1px; }
+.glass-drag-dashboard [data-card-key][data-card-selected] { outline: 2px solid var(--cat-1); outline-offset: -1px; }
+.glass-drag-dashboard [data-card-key][data-card-floating] {
+  z-index: 30;
+  pointer-events: none;
+  /* The chart's GSAP tilt writes an inline "translate: none" after its entrance. */
+  translate: var(--glass-drag-x, 0px) var(--glass-drag-y, 0px) !important;
+  transform: none !important;
+  will-change: translate;
+  cursor: grabbing;
+}
+.glass-drag-dashboard [data-card-key][data-card-floating] * { pointer-events: none !important; }
+.glass-drag-dashboard [data-drop-side] { outline: 2px dashed var(--cat-1); outline-offset: 3px; }
+.glass-drag-dashboard .glass-layout-reset {
+  color: var(--text);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 650;
+  min-height: 36px;
+  padding: 6px 12px;
+  border-radius: 20px;
+  border: 1px solid var(--edge-hi);
+  background: var(--glass);
+  cursor: pointer;
+}
+.glass-drag-dashboard .glass-layout-reset[hidden] { display: none; }
+.glass-drag-dashboard .glass-layout-announcement {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Untouched boards keep the chart's original row groups and exact breakpoints. Once customized,
+   widths follow each card's original type; any partial row shares the available space. */
+.glass-drag-dashboard [data-card-board][data-custom-order] { display: flex; flex-wrap: wrap; gap: 16px; }
+.glass-drag-dashboard [data-card-board][data-custom-order] > :not([data-card-key]) { display: none; }
+.glass-drag-dashboard [data-card-board][data-custom-order] > [data-card-key] {
+  flex: 1 0 var(--glass-card-basis, 100%);
+  min-width: 0;
+  max-width: 100%;
+}
+.glass-drag-dashboard [data-card-size="quarter"] { --glass-card-basis: calc(25% - 12px); }
+.glass-drag-dashboard [data-card-size="third"] { --glass-card-basis: calc(33.333% - 10.667px); }
+.glass-drag-dashboard [data-card-size="half"] { --glass-card-basis: calc(50% - 8px); }
+.glass-drag-dashboard [data-card-size="two-fifths"] { --glass-card-basis: calc(40% - 6.4px); }
+.glass-drag-dashboard [data-card-size="three-fifths"] { --glass-card-basis: calc(60% - 9.6px); }
+.glass-drag-dashboard [data-card-size="five-ninths"] { --glass-card-basis: calc(55.55% - 8.9px); }
+.glass-drag-dashboard [data-card-size="four-ninths"] { --glass-card-basis: calc(44.44% - 7.1px); }
+@container glass-insights (max-width: 980px) {
+  .glass-drag-dashboard [data-card-size="quarter"] { --glass-card-basis: calc(50% - 8px); }
+}
+@container glass-insights (max-width: 860px) {
+  .glass-drag-dashboard [data-card-size]:not([data-card-size="quarter"]):not([data-card-size="third"]) { --glass-card-basis: 100%; }
+}
+@container glass-insights (max-width: 760px) {
+  .glass-drag-dashboard [data-card-size="third"] { --glass-card-basis: 100%; }
+}
+@container glass-insights (max-width: 440px) {
+  .glass-drag-dashboard [data-card-size="quarter"] { --glass-card-basis: 100%; }
+}
+@media (pointer:coarse) {
+  .glass-drag-dashboard [data-card-handle] { width: 48px; height: 29px; }
+}
+
+/* A fixed limestone backdrop lets the blue charts carry the color. */
+.ixd.glass-drag-dashboard[data-theme="light"] {
+  --bg-color: #d9dad4;
+  --ring: #f5f5f1;
+  --glass: rgb(255 255 253 / 46%);
+  --glass-strong: rgb(249 250 246 / 95%);
+  --shadow: 0 32px 62px -37px rgb(52 58 52 / 37%),
+            0 12px 28px -21px rgb(52 58 52 / 24%);
+  background:
+    radial-gradient(ellipse at 10% 5%, #ebece6 0%, transparent 55%),
+    radial-gradient(ellipse at 92% 42%, #c9cbc4 0%, transparent 56%),
+    var(--bg-color);
+}
+
+.ixd.glass-drag-dashboard[data-theme="dark"] {
+  --bg-color: #272a29;
+  --ring: #323634;
+  --glass: rgb(37 42 40 / 48%);
+  --glass-strong: rgb(45 50 48 / 94%);
+  background:
+    radial-gradient(ellipse at 8% 3%, #454943 0%, transparent 58%),
+    radial-gradient(ellipse at 96% 45%, #343a37 0%, transparent 54%),
+    var(--bg-color);
+}
+
+/* Keep the reference's two lead charts visible together in a tablet or Studio pane. */
+@container glass-insights (680px < width <= 860px) {
+  .ixd.glass-drag-dashboard .ixd-top { gap: 9px; }
+  .ixd.glass-drag-dashboard .ixd-nav .tabs button { padding-inline: 9px; gap: 5px; }
+  .ixd.glass-drag-dashboard .row-a { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 12px; }
+  .ixd.glass-drag-dashboard .row-a .card-head { gap: 10px; }
+  .ixd.glass-drag-dashboard .devices button { padding-inline: 8px; }
+  .ixd.glass-drag-dashboard .b-chart { gap: 2px; }
+  .ixd.glass-drag-dashboard [data-custom-order] > [data-card-size="two-fifths"] { --glass-card-basis: calc(40% - 6.4px); }
+  .ixd.glass-drag-dashboard [data-custom-order] > [data-card-size="three-fifths"] { --glass-card-basis: calc(60% - 9.6px); }
+}
+
+.glass-drag-dashboard {
+  direction: rtl;
+  text-align: right;
+  font-family: "Vazirmatn Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+.glass-drag-dashboard svg {
+  direction: ltr;
+}
+.glass-drag-dashboard svg text {
+  unicode-bidi: plaintext;
+}
+.glass-drag-dashboard *,
+.glass-drag-dashboard *::before,
+.glass-drag-dashboard *::after {
+  font-family: "Vazirmatn Variable", "Manrope Variable", system-ui, -apple-system, "Segoe UI", sans-serif !important;
+}
+.glass-drag-dashboard .toolbar h1,
+.glass-drag-dashboard .card-head h2,
+.glass-drag-dashboard .brand,
+.glass-drag-dashboard .lk-hero h2,
+.glass-drag-dashboard .lk-hero p,
+.glass-drag-dashboard .lk-list-items li {
+  letter-spacing: 0;
+  line-height: 1.55;
+}
+.glass-drag-dashboard .tabs button,
+.glass-drag-dashboard .seg button,
+.glass-drag-dashboard .dd-btn,
+.glass-drag-dashboard .lk-buy,
+.glass-drag-dashboard .lk-back {
+  letter-spacing: 0;
+  line-height: 1.5;
+}
+.glass-drag-dashboard .ixd-top .brand {
+  margin-right: 0;
+  margin-left: auto;
+}
+.glass-drag-dashboard .dd-menu {
+  right: auto;
+  left: 0;
+}
+.glass-drag-dashboard .dd-menu li {
+  text-align: right;
+}
+.glass-drag-dashboard .ixd-more {
+  right: auto;
+  left: 0;
+  transform-origin: 10% 0%;
+}
+.glass-drag-dashboard .ixd-more [role=menuitem] {
+  text-align: right;
+}
+.glass-drag-dashboard .devices button {
+  text-align: right;
+}
+.glass-drag-dashboard .b-cap b {
+  margin-left: 0;
+  margin-right: 4px;
+}
+.glass-drag-dashboard .rd-foot b {
+  margin-left: 0;
+  margin-right: 6px;
+}
+.glass-drag-dashboard .ov-ticks {
+  text-align: left;
+}
+.glass-drag-dashboard .rk {
+  text-align: right;
+}
+.glass-drag-dashboard .rk-bar i {
+  transform-origin: 100% 50%;
+}
+.glass-drag-dashboard details.twin th,
+.glass-drag-dashboard details.twin td {
+  text-align: left;
+  padding: 4px 0 4px 14px;
+}
+.glass-drag-dashboard details.twin th:first-child,
+.glass-drag-dashboard details.twin td:first-child {
+  text-align: right;
+}
+.glass-drag-dashboard .lk-list-items li {
+  padding-left: 0;
+  padding-right: 22px;
+}
+.glass-drag-dashboard .lk-list-items li::before {
+  left: auto;
+  right: 2px;
+}
+.glass-drag-dashboard .lk-buy svg,
+.glass-drag-dashboard .lk-back svg {
+  transform: scaleX(-1);
+}
+.glass-drag-dashboard .tip {
+  min-width: 190px;
+  max-width: 280px;
+}
+.glass-drag-dashboard .d-big {
+  font-size: 24px;
+}
+.glass-drag-dashboard .tile .value {
+  font-size: clamp(22px, 2.7vw, 30px);
+  line-height: 1.35;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+.glass-drag-dashboard .hero .big {
+  font-size: clamp(34px, 5vw, 50px);
+  line-height: 1.25;
+  letter-spacing: 0;
+}
+@container glass-insights (max-width: 680px) {
+  .glass-drag-dashboard .ixd-more {
+    left: auto;
+    right: 50%;
+    transform-origin: 50% 100%;
+  }
+}
